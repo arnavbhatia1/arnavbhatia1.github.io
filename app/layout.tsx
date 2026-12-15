@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: {
     title: "Arnav Bhatia | AI Partnerships Engineer",
-    description: "Assistant Director, AI Partnerships Engineer at Moody's Analytics, connecting trusted data, cloud ecosystems, and AI agents to customer workflows.",
+    description: "Assistant Director, AI Partnerships Engineer at Moody's Analytics, connecting financial AI solutions with enterprise customers and partners.",
     url: "https://arnavbhatia1.github.io",
     siteName: "Arnav Bhatia",
     images: [

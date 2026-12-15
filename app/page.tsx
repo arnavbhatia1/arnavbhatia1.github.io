@@ -89,8 +89,7 @@ const highlights = [
 const roles = [
   "AI Partnerships Engineer / Lead",
   "Forward Deployed Engineer",
-  "Solutions Engineer / Architect",
-  "Software Engineer (Infra / Platform)",
+  "Solutions Engineer / Architect"
 ];
 
 const MonoLinks = ({ links }: { links: { href: string; label: string; primary?: boolean }[] }) => (
