@@ -11,20 +11,19 @@ const experiences: Experience[] = [
     company: "Moody's Analytics",
     role: "Assistant Director, AI Partnerships Engineer",
     location: "New York City, NY",
-    period: "September 2025 - Present",
+    period: "September 2026 - Present",
     achievements: [
-      "Forward-deployed and customer success engineer helping enterprise customers deploy financial AI solutions directly in partner ecosystems.",
-      "Open and expand new revenue streams by building agents and integrations in partner platforms, with direct ownership of onboarding, authentication, entitlements, automation, and customer delivery.",
-      "Drive partner-facing AI adoption across hyperscaler and ecosystem integration layers, translating customer needs into production-ready agent, MCP, and workflow deployments.",
-      "Operate at the intersection of product strategy, customer enablement, and software engineering: turning AI opportunities into revenue-generating, production-ready solutions for financial workflows.",
-      "Focus on MCPs + agents + hyperscaler ecosystems to deliver secure, scalable AI experiences for enterprise customers.",
+      "Forward-deployed engineer bringing Moody's financial data into the partner platforms customers already use, building and launching agents and MCP servers that open new revenue channels and grow existing accounts.",
+      "Take customers and partners from first consultation to live use, owning onboarding, authentication, and data entitlements.",
+      "Built the end-to-end publishing pipeline that ships all of Moody's AI solutions and their skills into partner marketplaces.",
+      "Translate customer needs into production-ready agent, MCP, and workflow deployments across hyperscaler and partner ecosystems, working across product strategy, customer enablement, and engineering.",
     ],
   },
   {
     company: "MoZeus",
     role: "Forward Deployed Software Engineer",
     location: "Atlanta, GA",
-    period: "September 2025 - September 2025",
+    period: "September 2025 - September 2026",
     achievements: [
       "Sole engineer across 7+ enterprise accounts, end to end: all discovery calls, live demos, production deployments, and escalations.",
       "Cut client onboarding from 2 weeks to 1 day with MoZeus Forge, a multi-tenant provisioning platform built from zero: parameterized Bicep modules deploy each client's full Azure stack, API adapters connect client systems in hours, and Python ETL pipelines land 1M+ client records yearly.",
@@ -73,7 +72,7 @@ const education: Education[] = [
     degree: "M.S. - Computer Science (OMSCS)",
     specialization: "Specialization: Artificial Intelligence / Machine Learning · Online & Part-Time",
     location: "Atlanta, GA",
-    period: "Starting Fall 2026",
+    period: "Starting Spring 2027",
   },
   {
     school: "Boston University",
@@ -204,7 +203,7 @@ const journeyPanel = (
         <p className="max-w-[68ch] leading-relaxed text-muted">
           I&apos;ve realized my best work comes from being the person writing the code and sitting in the room where the problem
           arose. That feedback loop is what I want to build my career around. I&apos;m starting my Master&apos;s in Computer Science
-          at Georgia Tech focused on AI and ML in Fall 2026.
+          at Georgia Tech focused on AI and ML in Spring 2027.
         </p>
       </div>
     </section>

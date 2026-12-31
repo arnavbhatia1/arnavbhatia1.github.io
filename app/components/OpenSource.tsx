@@ -12,7 +12,7 @@ const repositories: Repository[] = [
     url: "https://github.com/arnavbhatia1/FinancialMCP",
     pypi: "https://pypi.org/project/financial-mcp-server/",
     install: "pip install financial-mcp-server",
-    highlight: "v0.1.12 · 8,000+ downloads · 42 tools",
+    highlight: "v0.1.12 · 13,000+ downloads · 42 tools",
     topics: ["mcp", "agentic", "anthropic-api", "sec-edgar", "python", "pypi"],
   },
   {
@@ -64,7 +64,7 @@ const repositories: Repository[] = [
 
 const proofStats = [
   { value: "PyPI", label: "Published: financial-mcp-server v0.1.12" },
-  { value: "8,000+", label: "PyPI downloads" },
+  { value: "13,000+", label: "PyPI downloads" },
   { value: "400+", label: "Automated tests across projects" },
 ];
 

@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Arnav Bhatia | AI Partnerships Engineer",
-    description: "Assistant Director, AI Partnerships Engineer at Moody's Analytics. Published MCP server with 8,000+ downloads.",
+    description: "Assistant Director, AI Partnerships Engineer at Moody's Analytics. Published MCP server with 13,000+ downloads.",
     images: ["/og-image.png"],
   },
   robots: {
