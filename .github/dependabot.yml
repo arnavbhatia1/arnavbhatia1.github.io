@@ -1,0 +1,25 @@
+# Opens pull requests for package updates. The build in deploy.yml runs on each
+# one, so a breaking update shows up as a failed check before it is merged.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7 # skip brand-new releases; security fixes ignore this
+    groups:
+      # Small updates arrive together. Major ones get their own pull request.
+      minor-and-patch:
+        update-types: [minor, patch]
+      tailwind-major:
+        patterns: ["tailwindcss", "@tailwindcss/*"]
+        update-types: [major]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]

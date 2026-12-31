@@ -1,0 +1,47 @@
+---
+import { SITE_CONFIG, SOCIAL_LINKS, NAV_LINKS } from "../lib/site-config";
+import { EYEBROW } from "../lib/styles";
+---
+
+<footer class="border-t border-hairline">
+  <div class="mx-auto max-w-5xl px-5 py-12">
+    <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-6">
+      <p class="font-serif text-xl tracking-tight">Arnav Bhatia</p>
+      <nav class={`flex flex-wrap gap-x-6 gap-y-2 ${EYEBROW}`}>
+        {NAV_LINKS.map((link) => (
+          <a
+            href={link.href}
+            class="text-muted transition-colors hover:text-foreground"
+          >
+            {link.label}
+          </a>
+        ))}
+      </nav>
+    </div>
+
+    <div class={`mt-10 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 border-t border-hairline pt-6 text-muted ${EYEBROW}`}>
+      <p>© {new Date().getFullYear()} {SITE_CONFIG.name}</p>
+      <div class="flex flex-wrap gap-x-6 gap-y-2">
+        <a
+          href={SOCIAL_LINKS.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="transition-colors hover:text-foreground"
+        >
+          GitHub
+        </a>
+        <a
+          href={SOCIAL_LINKS.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="transition-colors hover:text-foreground"
+        >
+          LinkedIn
+        </a>
+        <a href={SOCIAL_LINKS.email} class="normal-case transition-colors hover:text-foreground">
+          {SITE_CONFIG.email}
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

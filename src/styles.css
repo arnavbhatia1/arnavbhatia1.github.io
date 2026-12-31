@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ── Fonts (self-hosted latin subsets; only the weights the site uses) ── */
+@font-face {
+  font-family: "Newsreader";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/newsreader.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Newsreader";
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/newsreader-bold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Newsreader";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/newsreader-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/geist-mono.woff2") format("woff2");
+}
+
+/* System fonts resized to match, so text doesn't shift when the real ones load. */
+@font-face {
+  font-family: "Newsreader Fallback";
+  src: local("Times New Roman");
+  ascent-override: 69.68%;
+  descent-override: 25.12%;
+  line-gap-override: 0%;
+  size-adjust: 105.48%;
+}
+
+@font-face {
+  font-family: "Geist Mono Fallback";
+  src: local("Arial");
+  ascent-override: 74.67%;
+  descent-override: 21.92%;
+  line-gap-override: 0%;
+  size-adjust: 134.59%;
+}
+
+/* ── Editorial / Quant-Research Palette ── */
+:root {
+  --background: #faf9f7;
+  --foreground: #1a1714;
+  --accent: #b45309;
+  --accent-foreground: #fffbeb;
+  --muted: #6b635b;
+}
+
+.dark {
+  --background: #0e0c0a;
+  --foreground: #e8e4df;
+  --accent: #f0a33b;
+  --accent-foreground: #1a1714;
+  --muted: #9c948a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  /* Hairline rules are the design system's only structural device. */
+  --color-hairline: color-mix(in oklab, var(--foreground) 15%, transparent);
+  --color-hairline-strong: color-mix(in oklab, var(--foreground) 30%, transparent);
+  /* Boundary for interactive controls whose border is the only edge cue (form
+     fields). 50% foreground meets WCAG 2.1 SC 1.4.11 (3:1) in both themes. */
+  --color-border-interactive: color-mix(in oklab, var(--foreground) 50%, transparent);
+  --font-serif: "Newsreader", "Newsreader Fallback", serif;
+  --font-mono: "Geist Mono", "Geist Mono Fallback", monospace;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Lock page scroll while the command menu is open. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* ── Selection & Focus ── */
+::selection {
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+}
+
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--muted);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--foreground);
+}
+
+/* ── Nav Link Underline Animation ── */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* ── Page Enter ── */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: page-enter 0.3s ease-out;
+}
+
+/* Respect users who prefer reduced motion (accessibility) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

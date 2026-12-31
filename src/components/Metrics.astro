@@ -1,0 +1,48 @@
+---
+import { EYEBROW } from "../lib/styles";
+
+const metrics = [
+  { value: 20, suffix: "%", label: "Annual revenue growth since platform launch" },
+  { value: 120, prefix: "$", suffix: "K", label: "Annual cloud savings from infrastructure redesign" },
+  { value: 7, suffix: "+", label: "Enterprise clients delivered end-to-end" },
+  { value: 60, suffix: "%", label: "Faster deployments with CI/CD pipelines" },
+];
+---
+
+<section class="border-t border-hairline px-6">
+  <div class="mx-auto max-w-5xl py-16 md:py-20">
+    <p class={`mb-12 text-muted ${EYEBROW}`}>Impact, measured</p>
+
+    <div class="grid gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+      {metrics.map((metric) => (
+        <div class="border-l border-hairline pl-6 lg:pr-6">
+          <p class="font-mono text-5xl tracking-tight text-accent md:text-6xl">
+            {metric.prefix}<span data-count={metric.value}>{metric.value}</span>{metric.suffix}
+          </p>
+          <p class="mt-4 max-w-[24ch] text-sm leading-relaxed text-muted">{metric.label}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  // Count up once visible. The real numbers are already in the HTML.
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const { isIntersecting, target } of entries) {
+        if (!isIntersecting) continue;
+        observer.unobserve(target);
+        const end = Number((target as HTMLElement).dataset.count);
+        const start = performance.now();
+        const tick = (now: number) => {
+          const progress = Math.min(Math.max(now - start, 0) / 700, 1);
+          target.textContent = String(Math.floor((1 - (1 - progress) ** 4) * end));
+          if (progress < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
+    }, { threshold: 0.5 });
+    document.querySelectorAll("[data-count]").forEach((el) => observer.observe(el));
+  }
+</script>

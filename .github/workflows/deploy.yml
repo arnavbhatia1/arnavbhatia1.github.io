@@ -1,62 +1,56 @@
-name: Deploy to Pages
+name: Build and deploy
 
 on:
   push:
-    branches: ["main"]
+    branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: "pages"
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-24.04
     env:
-      CI: true
-      NEXT_TELEMETRY_DISABLED: 1
+      ASTRO_TELEMETRY_DISABLED: 1
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@v7.0.1
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
-          node-version: 22
+          node-version-file: .nvmrc
           cache: npm
 
-      - name: Cache Next.js
-        uses: actions/cache@v6.1.0
+      - run: npm ci
+
+      - run: npm run build
+
+      - name: Check every page was built
+        run: |
+          for page in index experience/index projects/index certifications/index resume/index contact/index 404; do
+            grep -q '</html>' "dist/$page.html" || { echo "Missing or incomplete: $page"; exit 1; }
+          done
+
+      - uses: actions/upload-pages-artifact@v5.0.1
+        if: github.event_name != 'pull_request'
         with:
-          path: .next/cache
-          key: nextjs-${{ hashFiles('**/package-lock.json') }}-${{ hashFiles('app/**', 'components/**', 'lib/**') }}
-          restore-keys: |
-            nextjs-${{ hashFiles('**/package-lock.json') }}-
-            nextjs-
-
-      - name: Install dependencies
-        run: npm ci --prefer-offline
-
-      - name: Build
-        run: npm run build
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v5.0.0
-        with:
-          path: ./out
+          path: dist
 
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
+      - id: deployment
         uses: actions/deploy-pages@v5.0.1

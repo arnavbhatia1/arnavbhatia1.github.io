@@ -1,0 +1,53 @@
+---
+// Tab bar plus the panels passed as children. Each panel needs
+// role="tabpanel", id="panel-<key>", and `hidden` on all but the first.
+interface Props {
+  tabs: { key: string; label: string }[];
+  class?: string;
+}
+
+const { tabs, class: className } = Astro.props;
+---
+
+<div role="tablist" class:list={["flex flex-wrap items-baseline gap-x-8 gap-y-3", className]}>
+  {tabs.map((tab, i) => (
+    <button
+      type="button"
+      role="tab"
+      id={`tab-${tab.key}`}
+      aria-controls={`panel-${tab.key}`}
+      aria-selected={i === 0 ? "true" : "false"}
+      tabindex={i === 0 ? 0 : -1}
+      class="border-b-2 border-transparent pb-2 font-mono text-xs uppercase tracking-[0.12em] text-muted transition-colors hover:text-foreground aria-selected:border-accent aria-selected:text-foreground"
+    >
+      {tab.label}
+    </button>
+  ))}
+</div>
+<slot />
+
+<script>
+  const tabs = [...document.querySelectorAll<HTMLElement>("[role=tab]")];
+
+  const select = (tab: HTMLElement) => {
+    for (const t of tabs) {
+      const on = t === tab;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")!)!.hidden = !on;
+    }
+  };
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => select(tab));
+    // Arrow keys move between tabs, Home/End jump to the ends.
+    tab.addEventListener("keydown", (e) => {
+      const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: -1 }[e.key];
+      if (next === undefined) return;
+      e.preventDefault();
+      const target = tabs.at(next % tabs.length)!;
+      select(target);
+      target.focus();
+    });
+  });
+</script>

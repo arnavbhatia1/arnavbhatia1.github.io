@@ -17,10 +17,22 @@ This is my digital space where I share my professional journey, technical projec
 ## Design Philosophy
 
 The site is built with these principles:
-- **Performance First**: Static generation, optimized fonts, minimal JavaScript
+- **Performance First**: Static HTML, slim self-hosted fonts, a few small scripts and no framework runtime
 - **Accessibility**: Semantic HTML, keyboard navigation, focus states
 - **Responsive Design**: Mobile-first approach that scales to desktop
-- **SEO Optimized**: Meta tags, Open Graph, structured data
+- **SEO Optimized**: Meta tags, Open Graph, sitemap
+
+## Development
+
+Built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com). Requires the Node version in `.nvmrc`.
+
+```sh
+npm install
+npm run dev      # local server
+npm run build    # static site in dist/
+```
+
+Pushing to `main` deploys to GitHub Pages. Dependabot opens weekly pull requests for package updates, and a build check runs on each one.
 
 ## Contact
 

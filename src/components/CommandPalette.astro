@@ -1,0 +1,143 @@
+---
+import { SITE_CONFIG, SOCIAL_LINKS } from "../lib/site-config";
+
+const external = { target: "_blank", rel: "noopener noreferrer" };
+
+type Item = { label: string; keywords: string; hint?: string; href?: string; target?: string; rel?: string; "data-toggle-theme"?: boolean };
+
+const groups: { name: string; items: Item[] }[] = [
+  {
+    name: "Navigate",
+    items: [
+      { label: "Home", keywords: "start landing", href: "/" },
+      { label: "Experience", keywords: "work history journey", href: "/experience/" },
+      { label: "Projects", keywords: "work personal builds", href: "/projects/" },
+      { label: "Certifications", keywords: "azure aws", href: "/certifications/" },
+      { label: "Resume", keywords: "cv", href: "/resume/" },
+      { label: "Contact", keywords: "email message hire", href: "/contact/" },
+    ],
+  },
+  {
+    name: "Actions",
+    items: [
+      { label: "Download resume (PDF)", hint: "PDF", keywords: "cv", href: SITE_CONFIG.resumePath, ...external },
+      { label: "Email Arnav", hint: SITE_CONFIG.email, keywords: "contact hire mail", href: SOCIAL_LINKS.email },
+      { label: "Open LinkedIn", keywords: "social profile", href: SOCIAL_LINKS.linkedin, ...external },
+      { label: "Open GitHub", keywords: "code repos source", href: SOCIAL_LINKS.github, ...external },
+      { label: "Toggle dark / light theme", hint: "Theme", keywords: "mode appearance", "data-toggle-theme": true },
+    ],
+  },
+];
+---
+
+<dialog
+  id="menu"
+  aria-label="Command menu"
+  class="mx-auto mt-[18vh] w-[calc(100%-2rem)] max-w-lg overflow-hidden border border-hairline bg-background text-foreground backdrop:bg-foreground/30"
+>
+  <div class="flex items-center gap-3 border-b border-hairline px-4">
+    <svg class="h-4 w-4 flex-shrink-0 text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+    </svg>
+    <input
+      placeholder="Jump to a page or action..."
+      class="w-full bg-transparent py-4 font-mono text-sm outline-none! placeholder:text-muted"
+      aria-label="Search commands"
+      role="combobox"
+      aria-expanded="true"
+      aria-controls="menu-list"
+      autocomplete="off"
+    />
+    <kbd class="hidden border border-hairline px-1.5 py-0.5 font-mono text-[10px] text-muted sm:inline">esc</kbd>
+  </div>
+
+  <div id="menu-list" role="listbox" aria-label="Commands" class="max-h-[50vh] overflow-y-auto p-2">
+    <p data-empty hidden class="px-3 py-6 text-center text-sm text-muted">No matches.</p>
+    {groups.map((group) => (
+      <div role="group" aria-label={group.name}>
+        <p class="px-3 pb-1 pt-2 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">{group.name}</p>
+        {group.items.map(({ label, hint, keywords, ...attrs }) => {
+          const Tag = attrs.href ? "a" : "button";
+          return (
+            <Tag
+              {...attrs}
+              role="option"
+              id={`menu-${label.toLowerCase().replace(/\W+/g, "-")}`}
+              tabindex="-1"
+              aria-selected="false"
+              data-search={`${label} ${keywords}`.toLowerCase()}
+              class="flex w-full items-center justify-between gap-3 border-l-2 border-transparent px-3 py-2.5 text-left text-sm text-foreground/80 transition aria-selected:border-accent aria-selected:bg-foreground/5 aria-selected:text-foreground [&[hidden]]:hidden"
+            >
+              <span>{label}</span>
+              {hint && <span class="font-mono text-xs text-muted">{hint}</span>}
+            </Tag>
+          );
+        })}
+      </div>
+    ))}
+  </div>
+</dialog>
+
+<script>
+  // <dialog> supplies Escape, the focus trap, and focus restore.
+  const menu = document.querySelector<HTMLDialogElement>("#menu")!;
+  const input = menu.querySelector("input")!;
+  const options = [...menu.querySelectorAll<HTMLElement>("[role=option]")];
+  let active: HTMLElement | undefined;
+
+  const visible = () => options.filter((o) => !o.hidden);
+
+  const activate = (option?: HTMLElement) => {
+    active?.setAttribute("aria-selected", "false");
+    active = option;
+    active?.setAttribute("aria-selected", "true");
+    input.setAttribute("aria-activedescendant", active?.id ?? "");
+  };
+
+  const filter = () => {
+    const query = input.value.trim().toLowerCase();
+    for (const o of options) o.hidden = !o.dataset.search!.includes(query);
+    menu.querySelectorAll<HTMLElement>("[role=group]").forEach((g) => {
+      g.hidden = !g.querySelector("[role=option]:not([hidden])");
+    });
+    menu.querySelector<HTMLElement>("[data-empty]")!.hidden = visible().length > 0;
+    activate(visible()[0]);
+  };
+
+  const open = () => {
+    input.value = "";
+    filter();
+    menu.showModal();
+    input.focus();
+  };
+
+  document.querySelector("[data-open-menu]")!.addEventListener("click", open);
+  document.addEventListener("keydown", (e) => {
+    if (!(e.metaKey || e.ctrlKey) || e.key.toLowerCase() !== "k") return;
+    e.preventDefault();
+    if (menu.open) menu.close();
+    else open();
+  });
+
+  input.addEventListener("input", filter);
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      active?.click();
+    } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      const list = visible();
+      const next = list[list.indexOf(active!) + (e.key === "ArrowDown" ? 1 : -1)];
+      if (next) {
+        activate(next);
+        next.scrollIntoView({ block: "nearest" });
+      }
+    }
+  });
+
+  options.forEach((o) => o.addEventListener("mouseenter", () => activate(o)));
+  // Close after choosing an option, or when the backdrop (the dialog itself) is clicked.
+  menu.addEventListener("click", (e) => {
+    if (e.target === menu || (e.target as Element).closest("[role=option]")) menu.close();
+  });
+</script>

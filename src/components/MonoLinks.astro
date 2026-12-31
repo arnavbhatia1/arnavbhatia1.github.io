@@ -1,0 +1,17 @@
+---
+import { MONO_LINK, MONO_LINK_ACCENT } from "../lib/styles";
+
+interface Props {
+  links: { href: string; label: string; primary?: boolean }[];
+}
+
+const { links } = Astro.props;
+---
+
+<div class="mt-12 flex flex-wrap items-baseline gap-x-8 gap-y-4 font-mono text-xs uppercase tracking-[0.12em]">
+  {links.map((link) => (
+    <a href={link.href} class={link.primary ? MONO_LINK_ACCENT : MONO_LINK}>
+      {link.label}
+    </a>
+  ))}
+</div>
